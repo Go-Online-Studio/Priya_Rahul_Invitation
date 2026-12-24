@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>प्रिया संग राहुल — Priya &amp; Rahul Wedding Invitation</title>
+  <meta name="description" content="प्रिया संग राहुल के शुभ विवाह का सादर निमंत्रण — 1 से 4 मार्च 2027, ग्राम उमसही, महाराजगंज, उ.प्र. (Priya &amp; Rahul Wedding Invitation)">
+  <meta name="theme-color" content="#a32a38">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a32a38'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23d4af37' font-family='serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+
+  <!-- DNS Prefetch & Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://res.cloudinary.com">
+
+  <!-- Google Fonts: trimmed to only weights actually used on the page -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Playfair+Display:wght@700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <!-- Critical Preloads for First Section -->
+  <link rel="preload" as="image" href="images/IntroBG.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/GirlHand.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/GroomHand.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Prefetch Subsequent Section Assets during Idle -->
+  <link rel="prefetch" href="images/BG_MainMehndi.webp" as="image">
+  <link rel="prefetch" href="images/BG_Sangeet.webp" as="image">
+  <link rel="prefetch" href="images/MainBG_Haldi.webp" as="image">
+
+  <!-- GSAP 3.12.5 + ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================
+     LANDSCAPE WARNING
+     ===================================================== -->
+<div id="landscape-warning" role="alert" aria-live="assertive">
+  <svg class="lw-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/>
+  </svg>
+  <p class="lw-title">Please Rotate</p>
+  <p class="lw-text">This wedding invitation is best viewed in portrait mode. Please rotate your device.</p>
+</div>
+
+<!-- =====================================================
+     GLOBAL LOADER
+     ===================================================== -->
+<div id="global-loader" aria-hidden="true">
+  <div class="loader-ring"></div>
+</div>
+
+<!-- =====================================================
+     INTRO LAYER (Video Overlay — fixed, full-screen)
+     ===================================================== -->
+<div id="intro-layer" role="dialog" aria-label="Opening invitation">
+
+  <!-- Tap to Begin Screen -->
+  <div class="intro-tap-screen" id="tap-screen">
+    <svg class="intro-ganesh-icon" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <text x="50" y="75" text-anchor="middle" font-size="80" font-family="serif" fill="currentColor">ॐ</text>
+    </svg>
+    <p class="intro-welcome-text">You are cordially invited</p>
+    <p class="intro-title" lang="hi">शुभ विवाह</p>
+    <p class="intro-names" lang="hi">प्रिया संग राहुल</p>
+    <p class="intro-names-en">Priya &amp; Rahul</p>
+    <button class="btn-tap-begin" id="btn-tap-begin" type="button">
+      ✦ TAP TO BEGIN ✦
+    </button>
+  </div>
+
+  <!-- Video element — no controls, no pause -->
+  <video
+    id="intro-video"
+    playsinline
+    webkit-playsinline
+    x5-playsinline
+    disablePictureInPicture
+    fetchpriority="high"
+    preload="auto"
+    aria-hidden="true"
+  >
+    <source src="https://res.cloudinary.com/dticzwbrv/video/upload/v1791437639/Wedding_Invitation_Envelope_Open_20261008105807_eh5irf.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- =====================================================
+     MAIN APP
+     ===================================================== -->
+<main id="app">
+
+  <!-- =================================================
+       SECTION 1: INTRO (The Hand Merge)
+       ================================================= -->
+  <section id="sec-intro" aria-label="Wedding Cover">
+    <div class="intro-bg" aria-hidden="true">
+      <img src="images/IntroBG.webp" alt="Wedding Cover" width="752" height="1397" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+    </div>
+
+    <!-- Girl Hand (Bride) -->
+    <div class="hand-layer girl-hand" id="girl-hand" aria-hidden="true">
+      <img src="images/GirlHand.webp" alt="" width="370" height="693" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+    </div>
+
+    <!-- Groom Hand -->
+    <div class="hand-layer groom-hand" id="groom-hand" aria-hidden="true">
+      <img src="images/GroomHand.webp" alt="" width="339" height="693" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+    </div>
+
+    <!-- Hero Text Content -->
+    <div class="intro-text-content">
+      <!-- Pure Hindi monogram (प्रि • रा) -->
+      <div class="monogram-badge reveal" lang="hi" role="img" aria-label="प्रि और रा मोनोग्राम">
+        <span class="monogram-char">प्रि</span>
+        <span class="monogram-dot" aria-hidden="true">✦</span>
+        <span class="monogram-char">रा</span>
+      </div>
+
+      <p class="hero-kicker reveal" lang="hi">शुभ विवाह</p>
+
+      <div class="hero-names reveal">
+        <span class="hero-name" lang="hi">प्रिया</span>
+        <p class="hero-families" lang="hi">सुपुत्री श्री मंगरु यादव एवं श्रीमती उर्मिला यादव</p>
+        <span class="hero-ampersand" lang="hi">संग</span>
+        <span class="hero-name" lang="hi">राहुल</span>
+        <p class="hero-families" lang="hi">सुपुत्र श्री राजेश कुमार एवं श्रीमती कौशल्या देवी</p>
+      </div>
+
+      <p class="hero-date reveal">3 March 2027</p>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div id="scroll-indicator" role="button" aria-label="Scroll down to explore" tabindex="0">
+      <span>Scroll Down</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 2: INVITE PANEL (New Cream Card)
+       ================================================= -->
+  <section id="sec-invite" aria-label="Wedding Invitation Message">
+    <div class="invite-latkans" aria-hidden="true">
+      <div class="latkan-wrap latkan-long" style="animation-delay: 0.1s;">
+        <img src="images/latkanLong.webp" alt="" width="46" height="403" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="latkan-wrap latkan-short" style="animation-delay: 0.6s;">
+        <img src="images/latkanShort.webp" alt="" width="30" height="252" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div style="flex:1"></div>
+      <div class="latkan-wrap latkan-short" style="animation-delay: 0.4s;">
+        <img src="images/latkanShort.webp" alt="" width="30" height="252" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="latkan-wrap latkan-long" style="animation-delay: 0.8s;">
+        <img src="images/latkanLong.webp" alt="" width="46" height="403" loading="lazy" decoding="async" draggable="false">
+      </div>
+    </div>
+
+    <div class="invite-inner reveal">
+      <p class="invite-ganesh-line" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      <!-- Traced Ganesha motif from the printed invitation card -->
+      <svg class="invite-ganesh-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 93.2 117.6" role="img" aria-label="श्री गणेश"><path fill="currentColor" fill-rule="evenodd" d="M43.5,4.1Q42.5,4.2 41,5.5Q39.6,6.8 40.7,7.6Q41.9,8.3 41.4,9.3Q40.9,10.3 40.8,11.8Q40.7,13.3 41.4,14.3Q42,15.3 43.9,16.3Q45.9,17.3 42.4,18Q39,18.7 36.9,17.3Q34.8,15.8 31.4,15.8Q28,15.8 26.3,17.1Q24.5,18.3 23.3,20.3Q22.2,22.3 22.1,24.1Q22,25.8 22.6,27.8Q23.2,29.8 27.8,37.1Q32.5,44.3 32.5,48.7Q32.5,53.1 33.6,51.5Q34.6,49.8 34.6,46.8Q34.6,43.8 30.2,36.1Q25.8,28.3 25.9,25.5Q26,22.6 27,21.4Q28,20.2 29.5,19.4Q31,18.5 32.3,18.6Q33.5,18.6 34.5,19.3Q35.5,19.9 36.6,21.6Q37.6,23.3 37.6,25.1Q37.6,26.8 37.1,27.6Q36.5,28.3 34.5,28.1Q32.5,27.8 32.1,28.8Q31.6,29.8 32.3,31Q33,32.2 34.8,32.3Q36.5,32.4 37.9,31.3Q39.3,30.3 39.9,28.9Q40.5,27.5 40,23.9Q39.5,20.3 39.8,20.1Q40,19.9 42,20.3Q44,20.6 46.9,20.5Q49.9,20.3 52.9,19.3Q56,18.3 57.7,16.8Q59.4,15.3 59.2,14.8Q59,14.2 58.3,13.9Q57.5,13.6 54.5,14.9Q51.5,16.3 50.5,16.4Q49.5,16.5 50.8,14.9Q52,13.3 51.9,11.6Q51.9,9.8 50.9,8.9Q50,7.9 48.5,8Q47,8 46.3,9.2Q45.7,10.3 46.1,11.6Q46.6,12.8 45.8,13Q45,13.1 44.3,12.2Q43.7,11.3 44.6,9.2Q45.5,7.2 45.5,6Q45.5,4.8 45,4.4Q44.5,4 43.5,4.1Z M60.7,19Q59.5,18.7 55,20.5Q50.5,22.4 47,22.6Q43.5,22.8 42.8,23.5Q42.2,24.3 45.1,24.9Q48,25.5 52,24.9Q56,24.3 58.8,22.8Q61.5,21.3 61.7,20.3Q62,19.3 60.7,19Z M63.5,24Q62.5,23.8 59.8,25.2Q57,26.5 55,27.1Q53,27.6 49.8,27.8Q46.5,27.9 45.8,28.6Q45.1,29.3 46,29.9Q47,30.4 49.3,30.4Q51.5,30.5 55.5,29.9Q59.5,29.3 61,28.6Q62.5,28 63.6,26.9Q64.6,25.8 64.6,25Q64.5,24.1 63.5,24Z M72,28.7Q69.5,28.8 67.9,29.5Q66.4,30.3 65.7,31.7Q65,33 66.8,32.3Q68.5,31.5 71.3,31.6Q74,31.7 75.3,33Q76.5,34.3 76.5,36.1Q76.4,37.8 75.5,39.2Q74.5,40.6 69,45.2Q63.5,49.8 63,50.6Q62.5,51.4 68.9,47.3Q75.4,43.3 76.9,41.8Q78.4,40.3 79.1,39.1Q79.7,37.8 79.7,35.3Q79.7,32.8 78.6,31.4Q77.5,30.1 76,29.4Q74.5,28.7 72,28.7Z M61,31Q60.5,30.7 60,31.5Q59.4,32.3 57.5,33Q55.5,33.6 54.9,35Q54.3,36.3 54.9,37.2Q55.5,38.1 57.2,38.7Q58.9,39.3 58.8,42.3Q58.7,45.3 56.7,50.8Q54.8,56.3 50.3,63.8Q45.9,71.3 44.5,75.6Q43.1,79.8 43.2,82.3Q43.3,84.8 43.6,85.5Q44,86.1 44.8,81.2Q45.7,76.3 51.8,66.1Q58,55.8 60.3,55.3Q62.5,54.7 64.5,55.2Q66.5,55.8 67.3,56.5Q68.2,57.3 68.4,58.3Q68.7,59.3 68.2,60.8Q67.8,62.3 66.9,63.3Q66,64.3 64.8,64.8Q63.5,65.2 59.8,65Q56,64.8 55.3,65.3Q54.6,65.8 57.1,67.3Q59.6,68.8 61.1,71.1Q62.6,73.3 63.2,75.3Q63.8,77.3 63.8,80.1Q63.8,82.8 63.3,84.3Q62.9,85.8 60.7,88Q58.5,90.1 56.5,90.9Q54.5,91.6 51,91.6Q47.5,91.6 44.9,90.5Q42.4,89.3 41.2,88.1Q40.1,86.8 39,84.8Q37.9,82.8 37.3,79.8Q36.7,76.8 36.7,72.8Q36.8,68.8 37.6,63.7Q38.5,58.6 38.3,58.5Q38,58.4 36.6,60.1Q35.2,61.8 33.4,66.7Q31.5,71.5 31.1,69.4Q30.6,67.3 29.9,66.1Q29.1,64.8 27.8,63.4Q26.5,61.9 24.4,60.6Q22.3,59.3 24.2,57.8Q26,56.2 26.8,55Q27.6,53.8 28.1,51.6Q28.6,49.3 28.1,48.1Q27.5,46.9 26.8,46.9Q26,46.8 24,49Q22,51.1 21.6,52Q21.3,52.8 21.5,53.3Q21.7,53.8 23.2,53.3Q24.7,52.8 23.8,54.1Q22.9,55.3 21.7,55.8Q20.5,56.4 19.2,55.8Q17.8,55.3 17.1,52.8Q16.5,50.3 17.1,47.3Q17.7,44.3 18.8,42.9Q20,41.6 21.3,41.3Q22.5,41 23.4,41.7Q24.4,42.3 24.4,44.1Q24.5,45.8 25,45.7Q25.5,45.6 26.1,44.7Q26.8,43.8 26.9,42.1Q27.1,40.3 26.2,39.1Q25.3,37.8 22.6,37.8Q20,37.8 19,38.4Q18,38.9 16.5,40.6Q15.1,42.3 14,45.3Q13,48.3 13,50.3Q13,52.3 13.9,54.6Q14.8,56.8 16.1,58.1Q17.4,59.3 15.4,59.8Q13.5,60.2 11.4,61.5Q9.2,62.8 7,66.1Q4.8,69.3 4.4,73.6Q4,77.8 4.5,80.2Q5,82.6 6.2,84.9Q7.4,87.3 8.8,89.3Q10.3,91.3 12.8,93.3Q15.4,95.3 20.4,97.4Q25.5,99.4 31.3,99.4Q37,99.4 39.4,98.6Q41.9,97.8 36.4,97.7Q31,97.6 28.5,97.1Q26,96.6 22,94.5Q18,92.5 15.5,89.9Q12.9,87.3 11.3,84.1Q9.7,80.8 9.3,77.6Q9,74.3 9.3,72.3Q9.7,70.3 10.3,69.3Q10.9,68.3 13.2,66.5Q15.5,64.6 17.8,64.2Q20,63.7 22.4,64.8Q24.8,65.8 25.9,67.1Q27,68.3 27.6,70.3Q28.2,72.3 27.3,75Q26.5,77.7 27.4,77.3Q28.2,76.8 29.9,75Q31.5,73.2 31.7,76.2Q31.9,79.3 33,82.6Q34.1,85.8 37.1,89.1Q40,92.3 43.3,93.9Q46.5,95.4 51.5,95.4Q56.5,95.4 59.4,93.8Q62.3,92.3 64.3,90.3Q66.3,88.3 67.8,85.1Q69.3,81.8 69.3,78.1Q69.3,74.3 68.5,71.8Q67.6,69.3 68.1,68.6Q68.5,67.9 69,67.6Q69.5,67.4 69.7,68.3Q69.8,69.3 72.5,70.6Q75.1,71.8 76.9,73.3Q78.7,74.8 80.2,77.1Q81.7,79.3 82.1,81.6Q82.5,83.8 82.1,85.8Q81.7,87.8 80.9,89.1Q80,90.3 77.8,91.9Q75.5,93.4 72.8,94.5Q70,95.5 57.5,97.1Q45,98.7 42.8,99.8Q40.5,100.8 39.3,101.9Q38,103.1 37.5,104.7Q37.1,106.3 37.5,108.1Q38,109.8 39.8,111.7Q41.5,113.6 40.5,110Q39.5,106.3 39.7,105.2Q40,104.2 41,103.4Q42,102.6 45.8,101.8Q49.5,101 59.5,100.2Q69.5,99.4 73.2,98.4Q76.8,97.3 80,95.6Q83.2,93.8 84.7,92.1Q86.3,90.3 86.9,88.8Q87.6,87.3 87.8,82.8Q88,78.3 86.5,75.2Q85,72.1 83,70.4Q81,68.8 78.7,67.8Q76.4,66.8 73,67.1Q69.5,67.3 71.3,63.8Q73,60.2 74.8,62.2Q76.5,64.2 78.5,64.9Q80.5,65.6 82,65.5Q83.5,65.3 85.5,64.3Q87.5,63.3 88.4,61.8Q89.2,60.3 87.6,59.8Q86.1,59.3 86.2,57.8Q86.4,56.3 85,55Q83.5,53.8 82.8,53.9Q82,54.1 81,55Q80,55.9 80.1,57.4Q80.1,58.8 81.6,60.1Q83,61.3 82.7,61.8Q82.3,62.3 81.7,62.4Q81,62.4 79.5,61.6Q78,60.8 77.6,58.1Q77.3,55.3 76.4,54.4Q75.5,53.4 74.9,53.6Q74.2,53.8 73.4,55.2Q72.5,56.6 71,55.2Q69.5,53.8 67.8,53Q66,52.2 64.8,52.1Q63.5,52 61.5,52.7Q59.5,53.4 61,47.6Q62.6,41.8 62.6,39.1Q62.6,36.3 62.1,33.8Q61.6,31.3 61,31Z M49.8,38.5Q47,36.8 48.9,38.3Q50.7,39.8 51.7,41.6Q52.7,43.3 52.8,44.6Q53,45.8 53.2,45.7Q53.5,45.6 53.6,44Q53.6,42.3 53.1,41.3Q52.5,40.2 49.8,38.5Z M47.8,42.7Q45,40.8 45,42Q45,43.2 45.6,44.3Q46.3,45.3 48.1,46.3Q50,47.2 50.5,47Q51,46.8 51.1,46.3Q51.3,45.8 50.9,45.3Q50.5,44.7 47.8,42.7Z M40.6,51.2Q40,51.2 38.2,52.2Q36.4,53.3 38.3,55.8Q40.3,58.3 40.9,58.8Q41.5,59.3 42.2,59.3Q43,59.3 43.2,58.6Q43.5,58 42.6,56.1Q41.7,54.3 41.4,52.8Q41.2,51.3 40.6,51.2Z"/></svg>
+
+      <p class="invite-shloka" lang="hi">
+        वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः।<br>
+        निर्विघ्नं कुरु मे देव, सर्व कार्येषु सर्वदा॥
+      </p>
+
+      <div class="invite-divider" aria-hidden="true"><span>✦</span></div>
+
+      <p class="invite-copy" lang="hi">
+        परम पिता परमेश्वर एवं हमारे पूर्वजों की असीम कृपा से हमारी सुपुत्री
+      </p>
+      <p class="invite-couple" lang="hi">सौ.कां. प्रिया <span>संग</span> चि. राहुल</p>
+      <p class="invite-copy" lang="hi">
+        के मंगल परिणयोत्सव की मधुर बेला पर आपको सादर आमंत्रित करते हैं। कृपया पधारकर नवयुगल को अपने स्नेहाशीष प्रदान कर हमें अनुग्रहित करें।
+      </p>
+
+      <div class="invite-grandparents" lang="hi">
+        <p><strong>सुपौत्री :</strong> स्व. रामलाल यादव एवं स्व. श्रीमती चिरई देवी</p>
+        <p><strong>सुपौत्र :</strong> श्री फलई प्रसाद एवं स्व. श्रीमती जुगुरा देवी</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 3: MEHNDI CEREMONY (Function 1 — Mon 1 Mar, 4 PM)
+       ================================================= -->
+  <section id="sec-mehndi" aria-label="Mehndi Ceremony">
+    <div class="mehndi-bg" aria-hidden="true">
+      <img src="images/BG_MainMehndi.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <canvas id="canvas-mehndi" class="petals-canvas"></canvas>
+
+    <!-- Top Decor with waving latkans -->
+    <div class="mehndi-top-latkans" aria-hidden="true">
+      <div class="mehndi-latkan" style="animation-delay: 0s;"><img src="images/LatkanMehndi.webp" alt="" width="64" height="312" loading="lazy" decoding="async" draggable="false"></div>
+      <div class="mehndi-latkan" style="animation-delay: 0.5s;"><img src="images/LatkanMehndi.webp" alt="" width="64" height="312" loading="lazy" decoding="async" draggable="false"></div>
+      <div class="mehndi-latkan" style="animation-delay: 0.2s;"><img src="images/LatkanMehndi.webp" alt="" width="64" height="312" loading="lazy" decoding="async" draggable="false"></div>
+      <div class="mehndi-latkan" style="animation-delay: 0.7s;"><img src="images/LatkanMehndi.webp" alt="" width="64" height="312" loading="lazy" decoding="async" draggable="false"></div>
+      <div class="mehndi-latkan" style="animation-delay: 0.3s;"><img src="images/LatkanMehndi.webp" alt="" width="64" height="312" loading="lazy" decoding="async" draggable="false"></div>
+      <div class="mehndi-latkan" style="animation-delay: 0.6s;"><img src="images/LatkanMehndi.webp" alt="" width="64" height="312" loading="lazy" decoding="async" draggable="false"></div>
+    </div>
+
+    <!-- Text Content -->
+    <div class="mehndi-content">
+      <h2 class="section-title-script reveal" lang="hi">मेंहदी</h2>
+      <p class="section-desc reveal" lang="hi">
+        हथेलियों पर रचती मेंहदी, हँसी और मंगल गीतों की मीठी शाम।
+      </p>
+      <div class="date-block reveal">
+        <div class="date-block-top">MAR</div>
+        <div class="date-block-middle">
+          <div class="date-block-side"><div class="date-text">MON</div></div>
+          <div class="date-block-center">01</div>
+          <div class="date-block-side"><div class="date-text" lang="hi">शाम 4:00</div></div>
+        </div>
+        <div class="date-block-bottom">2027</div>
+      </div>
+    </div>
+
+    <!-- Swing Couple (3D swing) -->
+    <div class="swing-couple-container" id="swing-couple" aria-hidden="true">
+      <img src="images/SwingCouple.webp" alt="" width="625" height="1315" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Bottom Decor -->
+    <div class="mehndi-bottom-decor left" aria-hidden="true">
+      <img src="images/BottomDecorMehndi.webp" alt="" width="407" height="290" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="mehndi-bottom-decor right" aria-hidden="true">
+      <img src="images/BottomDecorMehndi.webp" alt="" width="407" height="290" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 4: SANGEET (Function 2 — Mon 1 Mar, 7 PM)
+       ================================================= -->
+  <section id="sec-sangeet" aria-label="Sangeet Night">
+    <div class="sangeet-bg" aria-hidden="true">
+      <img src="images/BG_Sangeet.webp" alt="" width="848" height="1264" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <canvas id="canvas-sangeet" class="petals-canvas"></canvas>
+
+    <!-- Text Content -->
+    <div class="sangeet-content">
+      <h2 class="section-title-script reveal" lang="hi" style="text-shadow: 0 0 24px rgba(255,255,255,0.65);">संगीत</h2>
+      <p class="section-desc reveal" lang="hi">
+        ढोलक की थाप, नृत्य और खुशियों से सजी रंगीन संध्या।
+      </p>
+      <div class="date-block reveal">
+        <div class="date-block-top">MAR</div>
+        <div class="date-block-middle">
+          <div class="date-block-side"><div class="date-text">MON</div></div>
+          <div class="date-block-center">01</div>
+          <div class="date-block-side"><div class="date-text" lang="hi">शाम 7:00</div></div>
+        </div>
+        <div class="date-block-bottom">2027</div>
+      </div>
+    </div>
+
+    <!-- Dancing Girls (background layer) -->
+    <div class="dancing-girls-layer" id="dancing-girls" aria-hidden="true">
+      <img src="images/DancingGIrls.webp" alt="" width="650" height="490" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Fountain (foreground, higher z-index) -->
+    <div class="fountain-layer" aria-hidden="true">
+      <img src="images/FountainHalf.webp" alt="" width="201" height="230" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Mala Girl (side character 1) -->
+    <div class="mala-girl-container" aria-hidden="true">
+      <div class="mala-girl-body">
+        <img src="images/MalaGirl.webp" alt="" width="719" height="672" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="mala-girl-hand" id="mala-hand">
+        <img src="images/malaGirlHand.webp" alt="" width="191" height="60" loading="lazy" decoding="async" draggable="false">
+      </div>
+    </div>
+
+    <!-- Rangoli Girl (side character 2) -->
+    <div class="rangoli-girl-container" aria-hidden="true">
+      <div class="rangoli-girl-body">
+        <img src="images/RangoliGirl.webp" alt="" width="421" height="553" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="rangoli-girl-hand" id="rangoli-hand">
+        <img src="images/RangoliGirlHand.webp" alt="" width="222" height="317" loading="lazy" decoding="async" draggable="false">
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 5: HALDI V MATKOD (Function 3 — Tue 2 Mar, 5 PM)
+       ================================================= -->
+  <section id="sec-haldi" aria-label="Haldi and Matkod Ceremony">
+    <div class="haldi-bg" aria-hidden="true">
+      <img src="images/MainBG_Haldi.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <canvas id="canvas-haldi" class="petals-canvas"></canvas>
+
+    <!-- Top Decor: Latkans -->
+    <div class="haldi-latkans" aria-hidden="true">
+      <div class="latkan-wrap latkan-long" style="animation-delay: 0s;">
+        <img src="images/latkanLong.webp" alt="" width="46" height="403" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="latkan-wrap latkan-short" style="animation-delay: 0.5s;">
+        <img src="images/latkanShort.webp" alt="" width="30" height="252" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div style="flex:1"></div>
+      <div class="latkan-wrap latkan-short" style="animation-delay: 0.7s;">
+        <img src="images/latkanShort.webp" alt="" width="30" height="252" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="latkan-wrap latkan-long" style="animation-delay: 0.2s;">
+        <img src="images/latkanLong.webp" alt="" width="46" height="403" loading="lazy" decoding="async" draggable="false">
+      </div>
+    </div>
+
+    <!-- Text Content -->
+    <div class="haldi-content">
+      <h2 class="section-title-script reveal" lang="hi" style="color: #4a3000;">हल्दी व मटकोड़</h2>
+      <p class="section-desc reveal" lang="hi" style="color: rgba(74,48,0,0.88);">
+        हल्दी की पावन महक, मंगल रस्मों और अपनों के आशीर्वाद का शुभ उत्सव।
+      </p>
+      <div class="date-block reveal" style="background: rgba(255,200,0,0.18); border-color: rgba(180,130,0,0.45);">
+        <div class="date-block-top" style="color: #8B6914;">MAR</div>
+        <div class="date-block-middle">
+          <div class="date-block-side"><div class="date-text" style="color: rgba(74,48,0,0.8);">TUE</div></div>
+          <div class="date-block-center" style="color: #8B6914;">02</div>
+          <div class="date-block-side"><div class="date-text" lang="hi" style="color: rgba(74,48,0,0.8);">शाम 5:00</div></div>
+        </div>
+        <div class="date-block-bottom" style="color: #8B6914;">2027</div>
+      </div>
+    </div>
+
+    <!-- Haldi Subject Composite -->
+    <div class="haldi-subject" aria-hidden="true">
+      <div class="haldi-back-head-wrap" id="haldi-back-head">
+        <img src="images/HaldiGirlBackHead.webp" alt="" width="260" height="275" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="haldi-body-layer">
+        <img src="images/HaldiGirlBody.webp" alt="" width="768" height="616" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="haldi-front-head-wrap" id="haldi-front-head">
+        <img src="images/HaldiGirlFrontHead.webp" alt="" width="260" height="275" loading="lazy" decoding="async" draggable="false">
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 6: SHUBH VIVAH & PREETIBHOJ (Functions 4 & 5 — Wed 3 Mar)
+       ================================================= -->
+  <section id="sec-wedding" aria-label="Shubh Vivah and Preetibhoj">
+    <div class="wedding-bg" aria-hidden="true">
+      <img src="images/BG_WeddingDay.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <canvas id="canvas-wedding" class="petals-canvas"></canvas>
+
+    <!-- Stars layer (pure CSS animated starfield replacing Stars.gif) -->
+    <div class="wedding-stars" aria-hidden="true">
+      <span class="star-flare sf-1"></span>
+      <span class="star-flare sf-2"></span>
+      <span class="star-flare sf-3"></span>
+      <span class="star-flare sf-4"></span>
+      <span class="star-flare sf-5"></span>
+      <span class="star-flare sf-6"></span>
+    </div>
+
+    <!-- Mahal Layer -->
+    <div class="wedding-mahal" aria-hidden="true">
+      <img src="images/Mahal.webp" alt="" width="768" height="905" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Text Content -->
+    <div class="wedding-content">
+      <h2 class="section-title-script reveal" lang="hi" style="color: #ffffff; text-shadow: 0 2px 20px rgba(0,0,0,0.75);">शुभ विवाह</h2>
+      <p class="section-desc reveal" lang="hi" style="color: rgba(255,255,255,0.92); text-shadow: 0 1px 10px rgba(0,0,0,0.85);">
+        तारों भरी शुभ रात्रि में दो परिवारों और दो हृदयों का पावन मिलन।
+      </p>
+      <div class="date-block reveal" style="background: rgba(0,0,0,0.42); border-color: rgba(241,213,112,0.5);">
+        <div class="date-block-top" style="color: #f1d570;">MAR</div>
+        <div class="date-block-middle">
+          <div class="date-block-side"><div class="date-text" style="color: #fff;">WED</div></div>
+          <div class="date-block-center" style="color: #f1d570;">03</div>
+          <div class="date-block-side"><div class="date-text" lang="hi" style="color: #fff;">रात्रि में</div></div>
+        </div>
+        <div class="date-block-bottom" style="color: #f1d570;">2027</div>
+      </div>
+
+      <!-- Compact second card for Preetibhoj -->
+      <div class="preetibhoj-card reveal" lang="hi">
+        <span class="preetibhoj-title">आशीर्वाद एवं प्रीतिभोज</span>
+        <span class="preetibhoj-meta">बुधवार, 3 मार्च 2027 · शाम 7:00 बजे</span>
+      </div>
+    </div>
+
+    <!-- Couple Layer -->
+    <div class="wedding-couple-container" id="wedding-couple" aria-hidden="true">
+      <img src="images/WeddingCouple.webp" alt="" width="290" height="457" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 7: KANYA VIDAI (Function 6 — Thu 4 Mar, 9 AM)
+       ================================================= -->
+  <section id="sec-vidai" aria-label="Kanya Vidai">
+    <div class="vidai-bg" aria-hidden="true">
+      <img src="images/vidai-bg.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <canvas id="canvas-vidai" class="petals-canvas"></canvas>
+
+    <!-- Family waving at doorway -->
+    <div class="vidai-family-layer" id="vidai-family" aria-hidden="true">
+      <img src="images/vidai-family.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Doli carried by bearers (moves gently right on scroll + 3px bob) -->
+    <div class="vidai-doli-layer" id="vidai-doli" aria-hidden="true">
+      <img src="images/vidai-doli.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Marigold foreground bushes -->
+    <div class="vidai-foreground-layer" aria-hidden="true">
+      <img src="images/vidai-foreground.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Text Content (top 40% calm sky) -->
+    <div class="vidai-content">
+      <h2 class="section-title-script reveal" lang="hi">कन्या विदाई</h2>
+      <p class="section-desc reveal" lang="hi">
+        नम आँखों, अपार स्नेह और मंगल शुभकामनाओं के साथ बिटिया की विदाई।
+      </p>
+      <div class="date-block vidai-date-block reveal">
+        <div class="date-block-top">MAR</div>
+        <div class="date-block-middle">
+          <div class="date-block-side"><div class="date-text">THU</div></div>
+          <div class="date-block-center">04</div>
+          <div class="date-block-side"><div class="date-text" lang="hi">सुबह 9:00</div></div>
+        </div>
+        <div class="date-block-bottom">2027</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       SECTION 8: SHUBH STHAL & COUNTDOWN (Illustrated Scene)
+       Note: venue-shehnai.webp awaits final artwork (quota reset)
+       ================================================= -->
+  <section id="sec-venue" aria-label="Venue Details and Countdown">
+    <!-- Background (sets section height, light parallax) -->
+    <div class="venue-bg-layer" id="venue-bg" aria-hidden="true">
+      <img src="images/venue-bg.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <canvas id="canvas-venue" class="petals-canvas"></canvas>
+
+    <!-- Soft top & bottom fades to blend seamlessly with neighbouring sections -->
+    <div class="venue-edge-fade venue-edge-top" aria-hidden="true"></div>
+    <div class="venue-edge-fade venue-edge-bottom" aria-hidden="true"></div>
+
+    <!-- Welcome Gate (light parallax) -->
+    <div class="venue-gate-layer" id="venue-gate" aria-hidden="true">
+      <img src="images/venue-gate.webp" alt="" width="768" height="1376" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Hanging Lanterns (reused on both sides, swaying via latkanSwing) -->
+    <div class="venue-lantern venue-lantern-left" aria-hidden="true">
+      <img src="images/venue-lantern.webp" alt="" width="160" height="320" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="venue-lantern venue-lantern-right" aria-hidden="true">
+      <img src="images/venue-lantern.webp" alt="" width="160" height="320" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Shehnai & Dholak Players along the bottom -->
+    <div class="venue-shehnai-layer" aria-hidden="true">
+      <img src="images/venue-shehnai.webp" alt="" width="768" height="260" loading="lazy" decoding="async" draggable="false">
+    </div>
+
+    <!-- Countdown: 4 hanging marigold-framed medallions above the gate -->
+    <div class="venue-countdown-area">
+      <p class="venue-countdown-heading reveal" id="countdown-heading" lang="hi">शुभ मुहूर्त की प्रतीक्षा</p>
+      <div class="medallion-grid reveal" id="countdown-grid" role="timer" aria-live="polite">
+        <div class="medallion-item" style="animation-delay: 0s;">
+          <span class="medallion-string" aria-hidden="true"></span>
+          <div class="medallion-frame">
+            <span class="medallion-val" id="cd-days">00</span>
+            <span class="medallion-label" lang="hi">दिन</span>
+          </div>
+        </div>
+        <div class="medallion-item" style="animation-delay: 0.4s;">
+          <span class="medallion-string" aria-hidden="true"></span>
+          <div class="medallion-frame">
+            <span class="medallion-val" id="cd-hours">00</span>
+            <span class="medallion-label" lang="hi">घंटे</span>
+          </div>
+        </div>
+        <div class="medallion-item" style="animation-delay: 0.8s;">
+          <span class="medallion-string" aria-hidden="true"></span>
+          <div class="medallion-frame">
+            <span class="medallion-val" id="cd-mins">00</span>
+            <span class="medallion-label" lang="hi">मिनट</span>
+          </div>
+        </div>
+        <div class="medallion-item" style="animation-delay: 1.2s;">
+          <span class="medallion-string" aria-hidden="true"></span>
+          <div class="medallion-frame">
+            <span class="medallion-val" id="cd-secs">00</span>
+            <span class="medallion-label" lang="hi">सेकंड</span>
+          </div>
+        </div>
+      </div>
+      <div class="countdown-arrived" id="countdown-arrived" lang="hi" hidden>
+        <p class="countdown-arrived-title">शुभ घड़ी आ गई!</p>
+        <p class="countdown-arrived-sub">उत्सव का समय है — आपका हार्दिक स्वागत है</p>
+      </div>
+    </div>
+
+    <!-- Hanging Signboard inside the welcome gate -->
+    <div class="venue-signboard-wrap" id="venue-signboard">
+      <div class="signboard-strings" aria-hidden="true">
+        <span class="signboard-string"></span>
+        <span class="signboard-string"></span>
+      </div>
+      <div class="venue-signboard">
+        <h2 class="venue-sign-title" lang="hi">शुभ स्थल</h2>
+        <p class="venue-sign-address" id="venue-address-text" lang="hi">
+          ग्राम : उमसही, पो. बासपार मिश्र,<br>महाराजगंज, उ.प्र.
+        </p>
+        <a href="https://www.google.com/maps/search/?api=1&query=%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AE+%E0%A4%89%E0%A4%AE%E0%A4%B8%E0%A4%B9%E0%A5%80,+%E0%A4%AA%E0%A5%8B.+%E0%A4%AC%E0%A4%BE%E0%A4%B8%E0%A4%AA%E0%A4%BE%E0%A4%B0+%E0%A4%AE%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B0,+%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%97%E0%A4%82%E0%A4%9C,+%E0%A4%89.%E0%A4%AA%E0%A5%8D%E0%A4%B0." target="_blank" rel="noopener noreferrer" class="venue-btn" id="venue-map-btn">
+          <svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          <span lang="hi">रास्ता देखें</span> · View on Map
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       BALMANUHAR CARD (Before RSVP)
+       ================================================= -->
+  <section id="sec-balmanuhar" aria-label="Balmanuhar">
+    <div class="balmanuhar-card reveal" lang="hi">
+      <p class="balmanuhar-title">◆ बालमनुहार ◆</p>
+      <p class="balmanuhar-text">
+        प्यार भरा बंधन होगा, राधा-कृष्ण जैसा संगम होगा,<br>
+        मेरी बुआ और दीदी की शादी में आपका हार्दिक अभिनंदन होगा…
+      </p>
+      <p class="balmanuhar-sign">— जयनील, आहना</p>
+    </div>
+  </section>
+
+  <!-- =================================================
+       RSVP SECTION (Buttons & form labels in English)
+       ================================================= -->
+  <section id="sec-rsvp" aria-label="RSVP">
+    <div class="rsvp-content">
+      <div class="rsvp-header">
+        <h2 class="reveal">Will You Join Us?</h2>
+        <p class="reveal"><span id="rsvp-reply-by" hidden></span>Your response opens straight in WhatsApp.</p>
+      </div>
+
+      <div class="rsvp-card reveal">
+        <!-- Alert box -->
+        <div class="rsvp-alert" id="rsvp-alert" role="alert">
+          <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <span id="rsvp-alert-text">Please enter your name to proceed.</span>
+          <button type="button" class="alert-close" onclick="closeRsvpAlert()" aria-label="Close">&times;</button>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="rsvp-name">Full Name</label>
+          <input type="text" id="rsvp-name" class="form-control" placeholder="e.g. Rajesh Kumar" autocomplete="name">
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label class="form-label" for="rsvp-phone">Phone Number</label>
+          <input type="tel" id="rsvp-phone" class="form-control" placeholder="e.g. 9876543210" autocomplete="tel">
+        </div>
+
+        <!-- Attendance -->
+        <div class="form-group">
+          <label class="form-label">Will You Attend?</label>
+          <div class="attendance-toggle">
+            <button class="att-btn yes active" type="button" onclick="toggleAttendance('yes')">🎉 Joyfully Yes</button>
+            <button class="att-btn no" type="button" onclick="toggleAttendance('no')">💌 Regretfully No</button>
+          </div>
+        </div>
+
+        <!-- Events attending (all 6 functions) -->
+        <div class="form-group" id="events-group">
+          <label class="form-label">Which Celebrations? (Tap all that apply)</label>
+          <div class="events-checkboxes">
+            <div class="event-chip active" lang="hi" role="checkbox" aria-checked="true" tabindex="0">मेंहदी</div>
+            <div class="event-chip active" lang="hi" role="checkbox" aria-checked="true" tabindex="0">संगीत</div>
+            <div class="event-chip active" lang="hi" role="checkbox" aria-checked="true" tabindex="0">हल्दी व मटकोड़</div>
+            <div class="event-chip active" lang="hi" role="checkbox" aria-checked="true" tabindex="0">शुभ विवाह</div>
+            <div class="event-chip active" lang="hi" role="checkbox" aria-checked="true" tabindex="0">आशीर्वाद एवं प्रीतिभोज</div>
+            <div class="event-chip active" lang="hi" role="checkbox" aria-checked="true" tabindex="0">कन्या विदाई</div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn-whatsapp" type="button" onclick="sendRSVP()" id="btn-send-rsvp">
+          <svg viewBox="0 0 24 24" width="1.5rem" height="1.5rem" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 16.27c-1.47 0-2.91-.39-4.18-1.14l-.3-.18-3.1.81.83-3.03-.2-.32c-.82-1.3-1.25-2.8-1.25-4.34 0-4.51 3.67-8.19 8.2-8.19 4.52 0 8.2 3.68 8.2 8.19 0 4.52-3.68 8.2-8.2 8.2m4.49-6.15c-.25-.12-1.47-.73-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.98-.15.17-.29.19-.54.07-1.31-.63-2.4-1.43-3.26-2.52-.22-.28-.01-.43.11-.55.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.32-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.21 0-.54.08-.82.39-.29.31-1.09 1.07-1.09 2.6s1.12 3.03 1.27 3.23c.16.21 2.2 3.36 5.34 4.72.75.32 1.33.52 1.79.66.75.24 1.44.2 1.98.12.61-.09 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.29"/>
+          </svg>
+          Send on WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       FOOTER
+       ================================================= -->
+  <footer class="footer reveal">
+    <p class="footer-om">ॐ</p>
+    <p class="footer-couple" lang="hi">प्रिया &amp; राहुल</p>
+    <p class="footer-date">3 March 2027</p>
+    <p class="footer-family" lang="hi">समस्त यादव परिवार</p>
+    <p class="footer-phones">
+      <a href="tel:+919935042596">99350 42596</a> &nbsp;·&nbsp; <a href="tel:+918423635209">84236 35209</a>
+    </p>
+    <p class="footer-credit">
+      Designed by <a href="https://invitebox.in/" target="_blank" rel="noreferrer">Invite&nbsp;Box</a>
+    </p>
+  </footer>
+
+</main><!-- /#app -->
+
+<!-- =====================================================
+     MUSIC FAB
+     ===================================================== -->
+<button id="mfab" type="button" title="Toggle Background Music" onclick="toggleMusic()" aria-label="Toggle music">
+  <svg id="icon-off" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+  </svg>
+  <svg id="icon-on" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:none;" aria-hidden="true">
+    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+  </svg>
+</button>
+
+<!-- Background Music Audio -->
+<audio id="bg-music" loop preload="none" aria-hidden="true">
+  <source src="images/ikoliks_aj-indian-india-hindi-song-music-3922142.mp3" type="audio/mpeg">
+</audio>
+
+<script src="scripts.js?v=3" defer></script>
+</body>
+</html>

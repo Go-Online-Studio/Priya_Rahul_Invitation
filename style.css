@@ -1,0 +1,2048 @@
+/* ==========================================================================
+   CSS Variables & Root Design System
+   ========================================================================== */
+:root {
+  --primary: #a32a38;
+  --primary-light: #c04050;
+  --secondary: #d4af37;
+  --secondary-dark: #c07a2c;
+  --text: #3d2b1f;
+  --text-muted: #7b6354;
+  --bg: #fcf8f2;
+  --bg-alt: #fdf5e6;
+  --white: #ffffff;
+  --card-width: 480px;
+  --script: "Tiro Devanagari Hindi", "Great Vibes", cursive;
+  --sans: "Noto Sans Devanagari", "Montserrat", sans-serif;
+  --serif: "Tiro Devanagari Hindi", "Playfair Display", serif;
+  --vh: 1vh;
+}
+
+/* Hindi Typography: zero letter-spacing (preserves matras) & generous line-height */
+[lang="hi"] {
+  letter-spacing: 0 !important;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #1a1a1a;
+  font-family: var(--sans);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+body.unlocked {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Landscape Warning Overlay
+   ========================================================================== */
+#landscape-warning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  background: #1a1a1a;
+  color: var(--secondary);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  #landscape-warning { display: flex; }
+}
+
+.lw-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  animation: rotateDeviceAnim 2s ease-in-out infinite alternate;
+}
+
+@keyframes rotateDeviceAnim {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.lw-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+
+.lw-text {
+  font-size: 0.9rem;
+  color: #c8b89a;
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Global Loader
+   ========================================================================== */
+#global-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#global-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-ring {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(212, 175, 55, 0.2);
+  border-top-color: var(--secondary);
+  border-radius: 50%;
+  animation: loaderSpin 0.8s linear infinite;
+}
+
+@keyframes loaderSpin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   Main App Container
+   ========================================================================== */
+#app {
+  width: 100%;
+  max-width: var(--card-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--bg);
+  position: relative;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* ==========================================================================
+   Intro Layer (Video Overlay)
+   ========================================================================== */
+#intro-layer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--card-width);
+  height: 100%;
+  min-height: 100vh;
+  z-index: 9990;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.5s ease-in-out;
+  overflow: hidden;
+}
+
+#intro-layer.fade-out { opacity: 0; pointer-events: none; }
+#intro-layer.hidden { display: none; }
+
+#intro-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#intro-video.playing { opacity: 1; }
+
+/* Tap to Begin Screen */
+.intro-tap-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: linear-gradient(180deg, rgba(26,26,26,0.82) 0%, rgba(128,0,32,0.42) 50%, rgba(26,26,26,0.92) 100%);
+  transition: opacity 1s ease;
+  text-align: center;
+  padding: 40px 20px;
+  cursor: pointer;
+}
+
+.intro-tap-screen.hidden { opacity: 0; pointer-events: none; }
+
+.intro-ganesh-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  color: var(--secondary);
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.intro-welcome-text {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.intro-title {
+  font-family: var(--script);
+  font-size: 2.35rem;
+  color: var(--white);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.intro-names {
+  font-family: var(--script);
+  font-size: 1.6rem;
+  color: var(--secondary);
+  margin-bottom: 2px;
+  line-height: 1.5;
+}
+
+.intro-names-en {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 245, 224, 0.78);
+  margin-bottom: 36px;
+}
+
+.btn-tap-begin {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--secondary);
+  color: var(--secondary);
+  padding: 14px 36px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  animation: pulseBorder 2s ease-in-out infinite;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.3s ease;
+}
+
+.btn-tap-begin:active { background: rgba(212, 175, 55, 0.2); }
+
+@keyframes pulseBorder {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+
+/* ==========================================================================
+   Music FAB
+   ========================================================================== */
+#mfab {
+  position: fixed;
+  bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 38px));
+  right: max(20px, env(safe-area-inset-right, 0px));
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.5);
+  z-index: 9500;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.6s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#mfab.visible { opacity: 1; pointer-events: auto; }
+#mfab:hover { transform: scale(1.1); }
+#mfab.playing { animation: fabPulse 2s ease-in-out infinite; }
+
+@keyframes fabPulse {
+  0%, 100% { box-shadow: 0 4px 18px rgba(212, 175, 55, 0.5); }
+  50% { box-shadow: 0 4px 30px rgba(212, 175, 55, 0.8), 0 0 0 8px rgba(212, 175, 55, 0.1); }
+}
+
+/* ==========================================================================
+   Scroll Down Indicator
+   ========================================================================== */
+#scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+  cursor: pointer;
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 20;
+}
+
+#scroll-indicator.visible { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+#scroll-indicator.hidden-after-scroll { opacity: 0 !important; pointer-events: none !important; }
+
+#scroll-indicator span {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #732b50;
+  text-shadow: 0 0 1px rgb(255, 255, 255), 1px 1px 2px rgb(255, 255, 255), -1px -1px 2px rgb(255, 255, 255);
+  font-weight: 600;
+}
+
+#scroll-indicator svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--secondary);
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+
+/* ==========================================================================
+   Scroll Reveal — GSAP-controlled alone, visible fallback if GSAP fails
+   ========================================================================== */
+.reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Keep intro banner text hidden while intro video is playing/fading out */
+body:not(.unlocked) #sec-intro .reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.94);
+  filter: blur(5px);
+}
+
+/* ==========================================================================
+   SECTION 1: INTRO (Hand Merge)
+   ========================================================================== */
+#sec-intro {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.intro-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.intro-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hand-layer {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.girl-hand {
+  width: 54%;
+}
+
+.groom-hand {
+  width: 49.5%;
+}
+
+.hand-layer.girl-hand {
+  left: -70%;
+  opacity: 0.3;
+}
+
+.hand-layer.groom-hand {
+  right: -70%;
+  opacity: 0.3;
+}
+
+.hand-layer img {
+  width: 100%;
+  height: auto;
+}
+
+.intro-text-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  z-index: 5;
+  text-align: center;
+  padding: 9.5% 4cqw 0;
+  width: 88%;
+  margin: 0 auto;
+}
+
+.monogram-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  padding: 1.2cqw 4.2cqw;
+  margin-bottom: 1.4cqw;
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+  border-radius: 999px;
+  background: rgba(252, 248, 242, 0.75);
+  box-shadow: 0 3px 10px rgba(163, 42, 56, 0.12);
+  color: var(--primary);
+}
+
+.monogram-char {
+  font-family: var(--script);
+  font-size: 5.6cqw;
+  line-height: 1.25;
+  color: var(--primary);
+}
+
+.monogram-dot {
+  font-size: 3cqw;
+  color: var(--secondary-dark);
+  line-height: 1;
+}
+
+.hero-kicker {
+  font-family: var(--script);
+  font-size: 4.3cqw;
+  color: var(--primary);
+  line-height: 1.4;
+  margin-bottom: 0.6cqw;
+}
+
+.intro-text-content .hero-names {
+  font-family: var(--script);
+  color: rgb(74, 48, 0);
+  text-shadow: 0 2px 14px rgba(255, 248, 232, 0.75);
+  line-height: 1.3;
+}
+
+.intro-text-content .hero-name {
+  display: block;
+  font-size: 9.5cqw;
+  line-height: 1.28;
+  color: rgb(74, 48, 0);
+}
+
+.intro-text-content .hero-ampersand {
+  font-family: var(--script);
+  font-size: 5cqw;
+  color: var(--secondary-dark);
+  display: block;
+  line-height: 1.25;
+  margin: 0.2cqw 0;
+}
+
+.intro-text-content .hero-families {
+  font-family: var(--sans);
+  font-size: 2.65cqw;
+  color: rgb(74, 48, 0);
+  font-weight: 500;
+  line-height: 1.45;
+  margin-top: 0.1cqw;
+  margin-bottom: 0.9cqw;
+}
+
+.hero-date {
+  font-family: var(--sans);
+  font-size: 2.8cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  border-top: 1px solid rgba(163, 42, 56, 0.35);
+  border-bottom: 1px solid rgba(163, 42, 56, 0.35);
+  padding: 0.8cqw 3.8cqw;
+  margin-top: 1cqw;
+  background: rgba(252, 248, 242, 0.6);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   SECTION 2: INVITE PANEL (New Cream Panel)
+   ========================================================================== */
+#sec-invite {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #f9efe0 0%, var(--bg) 28%, var(--bg-alt) 100%);
+  padding: 13cqw 6cqw 10cqw;
+  text-align: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.invite-latkans {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 2.5%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.invite-inner {
+  position: relative;
+  z-index: 4;
+  max-width: 82%;
+  margin: 0 auto;
+}
+
+.invite-ganesh-line {
+  font-family: var(--script);
+  font-size: 4.5cqw;
+  color: var(--primary);
+  line-height: 1.5;
+  margin-bottom: 2cqw;
+}
+
+.invite-ganesh-svg {
+  width: 14cqw;
+  height: auto;
+  color: var(--primary);
+  margin: 0 auto 2.5cqw;
+  display: block;
+}
+
+.invite-shloka {
+  font-family: var(--script);
+  font-size: 3.7cqw;
+  color: #5c3818;
+  line-height: 1.7;
+  margin-bottom: 3cqw;
+}
+
+.invite-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqw;
+  margin: 2.8cqw auto;
+  width: 60%;
+  color: var(--secondary-dark);
+  font-size: 3cqw;
+}
+
+.invite-divider::before,
+.invite-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192, 122, 44, 0.6), transparent);
+}
+
+.invite-copy {
+  font-family: var(--sans);
+  font-size: 3.2cqw;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 2cqw;
+}
+
+.invite-couple {
+  font-family: var(--script);
+  font-size: 5.5cqw;
+  color: var(--primary);
+  line-height: 1.5;
+  margin: 2cqw 0;
+}
+
+.invite-couple span {
+  font-size: 3.8cqw;
+  color: var(--secondary-dark);
+  margin: 0 1.4cqw;
+}
+
+.invite-grandparents {
+  margin-top: 3.5cqw;
+  padding-top: 2.8cqw;
+  border-top: 1px dashed rgba(192, 122, 44, 0.4);
+  font-family: var(--sans);
+  font-size: 2.65cqw;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.invite-grandparents p + p {
+  margin-top: 0.8cqw;
+}
+
+.invite-grandparents strong {
+  color: #5c3818;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Shared Latkans
+   ========================================================================== */
+.latkan-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+.latkan-wrap.latkan-long {
+  width: 8%;
+  animation: latkanSwing 4s ease-in-out infinite;
+}
+
+.latkan-wrap.latkan-short {
+  width: 6%;
+  animation: latkanSwing 4.5s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.latkan-wrap img {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes latkanSwing {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+/* ==========================================================================
+   SECTION 3: MEHNDI (Function 1 — 3D Swing)
+   ========================================================================== */
+#sec-mehndi {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mehndi-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.mehndi-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mehndi-top-latkans {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-around;
+  z-index: 3;
+  padding: 0 5%;
+  pointer-events: none;
+}
+
+.mehndi-latkan {
+  width: 5%;
+  transform-origin: top center;
+  animation: latkanSwing 4.5s ease-in-out infinite;
+}
+
+.mehndi-latkan:nth-child(odd) {
+  margin-top: -4cqw;
+}
+
+.mehndi-latkan img {
+  width: 100%;
+  height: auto;
+}
+
+.mehndi-bottom-decor {
+  position: absolute;
+  bottom: 0;
+  width: 25%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.mehndi-bottom-decor.left { left: 0; }
+.mehndi-bottom-decor.right { right: 0; transform: scaleX(-1); }
+
+.mehndi-bottom-decor img {
+  width: 100%;
+  height: auto;
+}
+
+/* Swing Couple */
+.swing-couple-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  z-index: 4;
+  transform-origin: top center;
+  perspective: 800px;
+}
+
+.swing-couple-container img {
+  width: 100%;
+  height: auto;
+}
+
+/* Mehndi Text Content */
+.mehndi-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  text-align: center;
+  padding: 25% 2cqw 0;
+  width: 64%;
+  margin: 0 auto;
+}
+
+.mehndi-content .section-title-script,
+.mehndi-content .section-desc {
+  color: #104b0f;
+}
+
+.mehndi-content .section-desc {
+  text-shadow: 0 1px 10px rgba(255, 248, 226, 0.75);
+}
+
+.mehndi-content .date-block {
+  background: rgba(252, 248, 242, 0.72);
+  border-color: rgba(16, 75, 15, 0.35);
+}
+
+.mehndi-content .date-block-top,
+.mehndi-content .date-block-bottom,
+.mehndi-content .date-block-center {
+  color: #104b0f;
+}
+
+.mehndi-content .date-text {
+  color: rgba(16, 75, 15, 0.85);
+}
+
+/* ==========================================================================
+   SECTION 4: SANGEET (Function 2 — Festive Depth & Rituals)
+   ========================================================================== */
+#sec-sangeet {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sangeet-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.sangeet-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dancing-girls-layer {
+  position: absolute;
+  top: 51%;
+  left: 52%;
+  transform: translateX(-50%);
+  width: 41%;
+  z-index: 2;
+  pointer-events: none;
+  animation: dancingGirlsSway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes dancingGirlsSway {
+  0% { transform: translateX(calc(-50% - 0.4cqw)); }
+  100% { transform: translateX(calc(-50% + 2cqw)); }
+}
+
+.dancing-girls-layer img {
+  width: 100%;
+  height: auto;
+}
+
+.fountain-layer {
+  position: absolute;
+  bottom: 0%;
+  left: 20%;
+  top: 59.94%;
+  width: 23.7%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fountain-layer img {
+  width: 100%;
+  height: auto;
+}
+
+/* Mala Girl */
+.mala-girl-container {
+  position: absolute;
+  bottom: 15%;
+  right: 6%;
+  width: 37%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.mala-girl-body {
+  position: relative;
+  z-index: 1;
+}
+
+.mala-girl-body img {
+  width: 100%;
+  height: auto;
+}
+
+/* Hand animation driven strictly by GSAP timeline (no missing keyframes) */
+.mala-girl-hand {
+  position: absolute;
+  top: 38.4%;
+  right: 21.4%;
+  width: 27%;
+  z-index: 2;
+  transform-origin: 91.5% 62%;
+  will-change: transform;
+}
+
+.mala-girl-hand img {
+  width: 100%;
+  height: auto;
+}
+
+/* Rangoli Girl */
+.rangoli-girl-container {
+  position: absolute;
+  bottom: 15%;
+  left: 18%;
+  width: 26%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.rangoli-girl-body {
+  position: relative;
+  z-index: 1;
+}
+
+.rangoli-girl-body img {
+  width: 100%;
+  height: auto;
+}
+
+.rangoli-girl-hand {
+  position: absolute;
+  top: 32%;
+  left: 43%;
+  width: 53%;
+  z-index: 2;
+  transform-origin: top left;
+}
+
+.rangoli-girl-hand img {
+  width: 100%;
+  height: auto;
+}
+
+/* Sangeet Text Content */
+.sangeet-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  text-align: center;
+  padding: 14.5% 2cqw 0;
+  width: 70%;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   SECTION 5: HALDI V MATKOD (Function 3 — Joyous Portraits)
+   ========================================================================== */
+#sec-haldi {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.haldi-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.haldi-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.haldi-latkans {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 2%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.haldi-subject {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.haldi-back-head-wrap {
+  position: absolute;
+  top: -10%;
+  left: 51.4%;
+  transform: translateX(-50%);
+  width: 35%;
+  z-index: 0;
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.haldi-back-head-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.haldi-body-layer {
+  position: relative;
+  z-index: 1;
+}
+
+.haldi-body-layer img {
+  width: 100%;
+  height: auto;
+}
+
+.haldi-front-head-wrap {
+  position: absolute;
+  top: -10%;
+  left: 51.4%;
+  transform: translateX(-50%);
+  width: 35%;
+  z-index: 2;
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.haldi-front-head-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.haldi-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  text-align: center;
+  padding: 31% 4.16cqw 0;
+  width: 82%;
+  margin: 0 auto;
+}
+
+.haldi-content .section-title-script {
+  font-size: 8.6cqw;
+  text-shadow: 0 1px 10px rgba(255, 248, 224, 0.7);
+}
+
+.haldi-content .section-desc {
+  text-shadow: 0 1px 8px rgba(255, 248, 224, 0.7);
+}
+
+.haldi-content .date-block {
+  padding: 2.5cqw 4cqw;
+}
+
+/* ==========================================================================
+   SECTION 6: SHUBH VIVAH & PREETIBHOJ (Functions 4 & 5)
+   ========================================================================== */
+#sec-wedding {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.wedding-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.wedding-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wedding-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+/* Two staggered radial-gradient starfields twinkling at different rates */
+.wedding-stars::before,
+.wedding-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  will-change: opacity;
+}
+
+.wedding-stars::before {
+  background-image:
+    radial-gradient(1.6px 1.6px at 14% 12%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 24%, #dbeafe 90%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 42% 8%, #fff8dc 90%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 56% 19%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 11%, #fef3c7 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 86% 26%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 9% 41%, #dbeafe 90%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 22% 52%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 38% 45%, #fff8dc 90%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 64% 39%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 79% 48%, #dbeafe 90%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 91% 58%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 74%, #fef3c7 90%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 49% 68%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 75% 76%, #dbeafe 90%, transparent 100%);
+  background-size: 180px 180px;
+  animation: starTwinkleA 3.4s ease-in-out infinite alternate;
+}
+
+.wedding-stars::after {
+  background-image:
+    radial-gradient(1.4px 1.4px at 7% 18%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 33% 14%, #fef3c7 90%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 51% 29%, #dbeafe 90%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 68% 22%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 88% 9%, #fff8dc 90%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 15% 36%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 46% 54%, #dbeafe 90%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 61% 62%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 82% 38%, #fef3c7 90%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 29% 66%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 94% 72%, #dbeafe 90%, transparent 100%);
+  background-size: 220px 220px;
+  animation: starTwinkleB 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkleA {
+  0%   { opacity: 0.45; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+
+@keyframes starTwinkleB {
+  0%   { opacity: 0.9; }
+  50%  { opacity: 0.35; }
+  100% { opacity: 0.85; }
+}
+
+/* Crisp 4-point sparkling star flares (matching Stars.gif) */
+.star-flare {
+  position: absolute;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  background: #ffffff;
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px rgba(255, 250, 220, 0.95));
+  opacity: 0.2;
+  transform: scale(0.45) rotate(0deg);
+  animation: starFlare 3.2s ease-in-out infinite;
+}
+
+.star-flare.sf-1 { top: 28%; left: 20%; width: 4.8cqw; height: 4.8cqw; animation-duration: 3.0s; animation-delay: 0s; }
+.star-flare.sf-2 { top: 14%; left: 78%; width: 2.8cqw; height: 2.8cqw; animation-duration: 3.8s; animation-delay: 0.7s; }
+.star-flare.sf-3 { top: 9%;  left: 12%; width: 2.5cqw; height: 2.5cqw; animation-duration: 4.1s; animation-delay: 1.4s; }
+.star-flare.sf-4 { top: 44%; left: 86%; width: 3.2cqw; height: 3.2cqw; animation-duration: 3.5s; animation-delay: 2.0s; }
+.star-flare.sf-5 { top: 52%; left: 8%;  width: 2.4cqw; height: 2.4cqw; animation-duration: 4.4s; animation-delay: 0.4s; }
+.star-flare.sf-6 { top: 22%; left: 54%; width: 2.2cqw; height: 2.2cqw; animation-duration: 3.9s; animation-delay: 1.8s; }
+
+@keyframes starFlare {
+  0%, 100% { opacity: 0.15; transform: scale(0.35) rotate(0deg); }
+  50%      { opacity: 1;    transform: scale(1) rotate(12deg); }
+}
+
+.wedding-mahal {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wedding-mahal img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wedding-couple-container {
+  position: absolute;
+  bottom: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48%;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+
+.wedding-couple-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wedding-content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  text-align: center;
+  padding: 7.5% 4.16cqw 0;
+  width: 86%;
+  margin: 0 auto;
+}
+
+.preetibhoj-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4cqw;
+  margin-top: 2.8cqw;
+  padding: 2cqw 4.5cqw;
+  background: rgba(20, 14, 34, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(241, 213, 112, 0.55);
+  border-radius: 14px;
+  color: #fff;
+}
+
+.preetibhoj-title {
+  font-family: var(--script);
+  font-size: 4.1cqw;
+  color: #f1d570;
+  line-height: 1.4;
+}
+
+.preetibhoj-meta {
+  font-family: var(--sans);
+  font-size: 2.75cqw;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   SECTION 7: KANYA VIDAI (New Layered Scene)
+   ========================================================================== */
+#sec-vidai {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fcefe0;
+}
+
+.vidai-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.vidai-bg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vidai-family-layer,
+.vidai-doli-layer,
+.vidai-foreground-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vidai-family-layer {
+  z-index: 2;
+  transform-origin: 25% 72%;
+  will-change: transform;
+}
+
+.vidai-doli-layer {
+  z-index: 3;
+  will-change: transform;
+}
+
+.vidai-foreground-layer {
+  z-index: 4;
+}
+
+.vidai-family-layer img,
+.vidai-doli-layer img,
+.vidai-foreground-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vidai-content {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  text-align: center;
+  padding: 12% 4.16cqw 0;
+  width: 84%;
+  margin: 0 auto;
+}
+
+.vidai-content .section-title-script {
+  color: #7c2432;
+  text-shadow: 0 1px 12px rgba(255, 248, 232, 0.85);
+}
+
+.vidai-content .section-desc {
+  color: #5c2c24;
+  text-shadow: 0 1px 10px rgba(255, 248, 232, 0.8);
+}
+
+.vidai-date-block {
+  background: rgba(252, 248, 242, 0.78);
+  border-color: rgba(163, 42, 56, 0.4);
+}
+
+.vidai-date-block .date-block-top,
+.vidai-date-block .date-block-bottom,
+.vidai-date-block .date-block-center {
+  color: var(--primary);
+}
+
+.vidai-date-block .date-text {
+  color: #5c2c24;
+}
+
+/* ==========================================================================
+   Shared Section Title & Date Block Styles
+   ========================================================================== */
+.section-title-script {
+  font-family: var(--script);
+  font-size: 9.5cqw;
+  color: #732b50;
+  text-shadow: 0 2px 16px rgba(255, 248, 232, 0.5);
+  line-height: 1.38;
+  margin-bottom: 1.6cqw;
+}
+
+.section-desc {
+  font-family: var(--sans);
+  font-size: 3.35cqw;
+  color: #732b50;
+  line-height: 1.6;
+  max-width: 92%;
+  margin: 0 auto 3.6cqw;
+  text-shadow: 0 1px 8px rgba(255, 248, 232, 0.55);
+}
+
+/* Date Block */
+.date-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(252, 248, 242, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 16px;
+  padding: 2cqw 3.8cqw;
+  color: var(--text);
+}
+
+.date-block-top {
+  font-family: var(--sans);
+  font-size: 2.75cqw;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #732b50;
+  font-weight: 700;
+}
+
+.date-block-middle {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2.2cqw;
+  margin: 0.6cqw 0;
+  width: 100%;
+}
+
+.date-block-side {
+  display: flex;
+  align-items: center;
+}
+
+.date-block-side:first-child { justify-content: flex-end; }
+.date-block-side:last-child { justify-content: flex-start; }
+
+.date-text {
+  font-family: var(--sans);
+  font-size: 2.55cqw;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #732b50;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+
+.date-block-center {
+  font-family: "Playfair Display", serif;
+  font-size: 11.2cqw;
+  font-weight: 700;
+  color: #732b50;
+  line-height: 1;
+}
+
+.date-block-bottom {
+  font-family: var(--sans);
+  font-size: 2.9cqw;
+  letter-spacing: 4px;
+  color: #732b50;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SECTION 8: SHUBH STHAL & COUNTDOWN (Illustrated Scene)
+   ========================================================================== */
+#sec-venue {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.venue-bg-layer {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+  will-change: transform;
+}
+
+.venue-bg-layer img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.venue-edge-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14cqw;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.venue-edge-top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(252, 248, 242, 0.85) 0%, rgba(252, 248, 242, 0) 100%);
+}
+
+.venue-edge-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(252, 248, 242, 0) 50%, rgba(252, 248, 242, 0) 100%);
+}
+
+.venue-gate-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.venue-gate-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hanging Lanterns hanging beneath the outer corners of the gate canopy */
+.venue-lantern {
+  position: absolute;
+  top: 52.8%;
+  width: 7.2cqw;
+  z-index: 6;
+  transform-origin: top center;
+  pointer-events: none;
+  animation: latkanSwing 4.2s ease-in-out infinite;
+}
+
+.venue-lantern-left { left: 19.5%; }
+.venue-lantern-right { right: 19.5%; animation-delay: 0.9s; }
+
+.venue-lantern img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Shehnai & Dholak musicians along bottom */
+.venue-shehnai-layer {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.venue-shehnai-layer img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Countdown: 4 hanging marigold-framed medallions above the gate */
+.venue-countdown-area {
+  position: absolute;
+  top: 7%;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  text-align: center;
+  padding: 0 4cqw;
+}
+
+.venue-countdown-heading {
+  font-family: var(--script);
+  font-size: 5.8cqw;
+  color: var(--primary);
+  line-height: 1.45;
+  margin-bottom: 2.5cqw;
+  text-shadow: 0 1px 10px rgba(255, 248, 226, 0.85);
+}
+
+.medallion-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.8cqw;
+}
+
+.medallion-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: latkanSwing 5s ease-in-out infinite;
+}
+
+.medallion-string {
+  width: 2px;
+  height: 5cqw;
+  background: repeating-linear-gradient(
+    180deg,
+    #f39c12 0 4px,
+    #f9ca24 4px 8px
+  );
+  display: block;
+}
+
+.medallion-frame {
+  width: 17.5cqw;
+  height: 17.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf8 0%, var(--bg-alt) 100%);
+  border: 3px solid var(--secondary);
+  box-shadow:
+    0 0 0 3px rgba(244, 157, 26, 0.85),
+    0 0 0 5px rgba(163, 42, 56, 0.25),
+    0 6px 16px rgba(61, 43, 31, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.medallion-val {
+  font-family: "Playfair Display", serif;
+  font-size: 6cqw;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.medallion-label {
+  font-family: var(--sans);
+  font-size: 2.55cqw;
+  font-weight: 600;
+  color: #5c3818;
+  line-height: 1.4;
+  margin-top: 0.4cqw;
+}
+
+.countdown-arrived {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 3.2cqw 6.5cqw;
+  border-radius: 20px;
+  background: rgba(252, 248, 242, 0.94);
+  border: 2px solid var(--secondary);
+  box-shadow: 0 6px 20px rgba(61, 43, 31, 0.2);
+}
+
+.countdown-arrived-title {
+  font-family: var(--script);
+  font-size: 6.2cqw;
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+.countdown-arrived-sub {
+  font-family: var(--sans);
+  font-size: 3cqw;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.countdown-arrived[hidden] {
+  display: none;
+}
+
+/* Hanging Cream Signboard cleanly inside the welcome gate opening */
+.venue-signboard-wrap {
+  position: absolute;
+  top: 54.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  z-index: 8;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.signboard-strings {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20%;
+  height: 7.5cqw;
+}
+
+.signboard-string {
+  width: 1.35cqw;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    #f39c12 0 1.2cqw,
+    #ffd042 1.2cqw 2.4cqw
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 2px rgba(120, 62, 16, 0.45);
+}
+
+.venue-signboard {
+  background: linear-gradient(180deg, #fffdf8 0%, var(--bg-alt) 100%);
+  border: 2px solid var(--secondary);
+  border-radius: 14px;
+  padding: 3.2cqw 2.6cqw 3.4cqw;
+  text-align: center;
+  box-shadow:
+    0 0 0 3px rgba(163, 42, 56, 0.14),
+    0 10px 22px rgba(61, 43, 31, 0.24);
+  position: relative;
+}
+
+.venue-signboard::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(192, 122, 44, 0.38);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.venue-sign-title {
+  font-family: var(--script);
+  font-size: 5.4cqw;
+  color: var(--primary);
+  line-height: 1.38;
+  margin-bottom: 0.9cqw;
+}
+
+.venue-sign-address {
+  font-family: var(--sans);
+  font-size: 2.55cqw;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 2.6cqw;
+}
+
+/* Maroon ribbon button */
+.venue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  background: linear-gradient(135deg, var(--primary) 0%, #861e2b 100%);
+  color: #fff8eb;
+  padding: 1.9cqw 3cqw;
+  border-radius: 999px;
+  border: 1.5px solid var(--secondary);
+  font-family: var(--sans);
+  font-size: 2.2cqw;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.35;
+  box-shadow: 0 5px 14px rgba(163, 42, 56, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.venue-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(163, 42, 56, 0.45);
+}
+
+.venue-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   BALMANUHAR CARD (Before RSVP)
+   ========================================================================== */
+#sec-balmanuhar {
+  background: var(--bg);
+  padding: 9cqw 6cqw 2cqw;
+  text-align: center;
+}
+
+.balmanuhar-card {
+  background: linear-gradient(180deg, #fffdf8 0%, var(--bg-alt) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: 20px;
+  padding: 5.5cqw 5cqw;
+  box-shadow: 0 8px 24px rgba(61, 43, 31, 0.08);
+  position: relative;
+}
+
+.balmanuhar-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(163, 42, 56, 0.25);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.balmanuhar-title {
+  font-family: var(--script);
+  font-size: 5cqw;
+  color: var(--primary);
+  line-height: 1.45;
+  margin-bottom: 1.8cqw;
+}
+
+.balmanuhar-text {
+  font-family: var(--sans);
+  font-size: 3.15cqw;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 2cqw;
+}
+
+.balmanuhar-sign {
+  font-family: var(--script);
+  font-size: 3.8cqw;
+  color: var(--secondary-dark);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   RSVP SECTION
+   ========================================================================== */
+#sec-rsvp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8.3cqw 4.16cqw;
+  padding-bottom: calc(8.3cqw + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+}
+
+.rsvp-content {
+  position: relative;
+  z-index: 10;
+}
+
+.rsvp-header {
+  margin-bottom: 5.5cqw;
+  text-align: center;
+}
+
+.rsvp-header h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 10cqw;
+  color: var(--primary);
+  margin-bottom: 1.6cqw;
+  line-height: 1.25;
+}
+
+.rsvp-header p {
+  color: var(--text-muted);
+  font-size: 3.3cqw;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.rsvp-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  padding: 5cqw 4.16cqw;
+}
+
+/* Alert box */
+.rsvp-alert {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 2.5cqw 3.3cqw;
+  border-radius: 12px;
+  background: #fff3f3;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  font-size: 3.1cqw;
+  margin-bottom: 3.3cqw;
+  position: relative;
+}
+
+.rsvp-alert.show { display: flex; }
+
+.alert-close {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #e74c3c;
+  cursor: pointer;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 3.75cqw;
+}
+
+.form-label {
+  display: block;
+  font-size: 3cqw;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1.25cqw;
+}
+
+.form-control {
+  width: 100%;
+  padding: 2.5cqw 3.3cqw;
+  border: 1.5px solid #ddd;
+  border-radius: 12px;
+  font-family: var(--sans);
+  font-size: 3.4cqw;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+
+.form-control:focus { border-color: var(--secondary); }
+
+/* Attendance Toggle */
+.attendance-toggle {
+  display: flex;
+  gap: 2cqw;
+}
+
+.att-btn {
+  flex: 1;
+  padding: 2.5cqw;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: var(--white);
+  font-family: var(--sans);
+  font-size: 3.1cqw;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-muted);
+}
+
+.att-btn.active.yes {
+  border-color: #27ae60;
+  background: #eafaf1;
+  color: #27ae60;
+}
+
+.att-btn.active.no {
+  border-color: #e74c3c;
+  background: #fdf2f2;
+  color: #e74c3c;
+}
+
+/* Event Chips */
+.events-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6cqw;
+}
+
+.event-chip {
+  padding: 1.7cqw 3.4cqw;
+  border-radius: 50px;
+  border: 2px solid #ddd;
+  background: var(--white);
+  font-size: 2.95cqw;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.event-chip.active {
+  border-color: var(--secondary);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--secondary-dark);
+}
+
+/* WhatsApp Send Button */
+.btn-whatsapp {
+  width: 100%;
+  padding: 3.3cqw;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  font-family: var(--sans);
+  font-size: 3.6cqw;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 2cqw;
+}
+
+.btn-whatsapp:active { transform: scale(0.97); }
+.btn-whatsapp svg { flex-shrink: 0; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  padding: clamp(36px, 5.5vh, 72px) max(20px, env(safe-area-inset-right, 0px)) calc(clamp(36px, 5.5vh, 72px) + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  background: var(--bg-alt);
+}
+
+.footer-om {
+  font-size: 9cqw;
+  color: var(--secondary);
+  margin-bottom: 1.5cqw;
+  line-height: 1;
+}
+
+.footer-couple {
+  font-family: var(--script);
+  font-size: 6.2cqw;
+  color: var(--primary);
+  line-height: 1.45;
+}
+
+.footer-date {
+  font-size: 2.9cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary-dark);
+  font-weight: 600;
+  margin-top: 0.8cqw;
+}
+
+.footer-family {
+  color: var(--text);
+  font-size: 3.2cqw;
+  font-weight: 500;
+  margin-top: 1.8cqw;
+}
+
+.footer-phones {
+  margin-top: 1.4cqw;
+  font-size: 2.8cqw;
+  color: var(--text-muted);
+}
+
+.footer-phones a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-credit {
+  margin-top: 22px;
+  font-size: 2.8cqw;
+  color: var(--text-muted);
+}
+
+.footer-credit a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Petal Canvases
+   ========================================================================== */
+.petals-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .latkan-wrap,
+  .mehndi-latkan,
+  .dancing-girls-layer,
+  .venue-lantern,
+  .medallion-item,
+  .intro-ganesh-icon,
+  .btn-tap-begin,
+  .wedding-stars::before,
+  .wedding-stars::after,
+  .star-flare,
+  #scroll-indicator svg,
+  #mfab.playing {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
