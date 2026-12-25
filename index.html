@@ -185,10 +185,10 @@
         के मंगल परिणयोत्सव की मधुर बेला पर आपको सादर आमंत्रित करते हैं। कृपया पधारकर नवयुगल को अपने स्नेहाशीष प्रदान कर हमें अनुग्रहित करें।
       </p>
 
-      <div class="invite-grandparents" lang="hi">
+      <!-- <div class="invite-grandparents" lang="hi">
         <p><strong>सुपौत्री :</strong> स्व. रामलाल यादव एवं स्व. श्रीमती चिरई देवी</p>
         <p><strong>सुपौत्र :</strong> श्री फलई प्रसाद एवं स्व. श्रीमती जुगुरा देवी</p>
-      </div>
+      </div> -->
     </div>
   </section>
 
@@ -533,7 +533,7 @@
       <div class="venue-signboard">
         <h2 class="venue-sign-title" lang="hi">शुभ स्थल</h2>
         <p class="venue-sign-address" id="venue-address-text" lang="hi">
-          ग्राम : उमसही, पो. बासपार मिश्र,<br>महाराजगंज, उ.प्र.
+          ग्राम : अमसही, पो. बासपार मिश्र,<br>महाराजगंज, उ.प्र.
         </p>
         <a href="https://www.google.com/maps/search/?api=1&query=%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AE+%E0%A4%89%E0%A4%AE%E0%A4%B8%E0%A4%B9%E0%A5%80,+%E0%A4%AA%E0%A5%8B.+%E0%A4%AC%E0%A4%BE%E0%A4%B8%E0%A4%AA%E0%A4%BE%E0%A4%B0+%E0%A4%AE%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B0,+%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%97%E0%A4%82%E0%A4%9C,+%E0%A4%89.%E0%A4%AA%E0%A5%8D%E0%A4%B0." target="_blank" rel="noopener noreferrer" class="venue-btn" id="venue-map-btn">
           <svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="currentColor" aria-hidden="true">
@@ -548,7 +548,7 @@
   <!-- =================================================
        BALMANUHAR CARD (Before RSVP)
        ================================================= -->
-  <section id="sec-balmanuhar" aria-label="Balmanuhar">
+  <!-- <section id="sec-balmanuhar" aria-label="Balmanuhar">
     <div class="balmanuhar-card reveal" lang="hi">
       <p class="balmanuhar-title">◆ बालमनुहार ◆</p>
       <p class="balmanuhar-text">
@@ -557,12 +557,12 @@
       </p>
       <p class="balmanuhar-sign">— जयनील, आहना</p>
     </div>
-  </section>
+  </section> -->
 
   <!-- =================================================
        RSVP SECTION (Buttons & form labels in English)
        ================================================= -->
-  <section id="sec-rsvp" aria-label="RSVP">
+  <!-- <section id="sec-rsvp" aria-label="RSVP">
     <div class="rsvp-content">
       <div class="rsvp-header">
         <h2 class="reveal">Will You Join Us?</h2>
@@ -570,7 +570,7 @@
       </div>
 
       <div class="rsvp-card reveal">
-        <!-- Alert box -->
+      
         <div class="rsvp-alert" id="rsvp-alert" role="alert">
           <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
@@ -579,19 +579,19 @@
           <button type="button" class="alert-close" onclick="closeRsvpAlert()" aria-label="Close">&times;</button>
         </div>
 
-        <!-- Full Name -->
+    
         <div class="form-group">
           <label class="form-label" for="rsvp-name">Full Name</label>
           <input type="text" id="rsvp-name" class="form-control" placeholder="e.g. Rajesh Kumar" autocomplete="name">
         </div>
 
-        <!-- Phone Number -->
+        
         <div class="form-group">
           <label class="form-label" for="rsvp-phone">Phone Number</label>
           <input type="tel" id="rsvp-phone" class="form-control" placeholder="e.g. 9876543210" autocomplete="tel">
         </div>
 
-        <!-- Attendance -->
+    
         <div class="form-group">
           <label class="form-label">Will You Attend?</label>
           <div class="attendance-toggle">
@@ -600,7 +600,6 @@
           </div>
         </div>
 
-        <!-- Events attending (all 6 functions) -->
         <div class="form-group" id="events-group">
           <label class="form-label">Which Celebrations? (Tap all that apply)</label>
           <div class="events-checkboxes">
@@ -613,7 +612,7 @@
           </div>
         </div>
 
-        <!-- Submit -->
+ 
         <button class="btn-whatsapp" type="button" onclick="sendRSVP()" id="btn-send-rsvp">
           <svg viewBox="0 0 24 24" width="1.5rem" height="1.5rem" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 16.27c-1.47 0-2.91-.39-4.18-1.14l-.3-.18-3.1.81.83-3.03-.2-.32c-.82-1.3-1.25-2.8-1.25-4.34 0-4.51 3.67-8.19 8.2-8.19 4.52 0 8.2 3.68 8.2 8.19 0 4.52-3.68 8.2-8.2 8.2m4.49-6.15c-.25-.12-1.47-.73-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.98-.15.17-.29.19-.54.07-1.31-.63-2.4-1.43-3.26-2.52-.22-.28-.01-.43.11-.55.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.32-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.21 0-.54.08-.82.39-.29.31-1.09 1.07-1.09 2.6s1.12 3.03 1.27 3.23c.16.21 2.2 3.36 5.34 4.72.75.32 1.33.52 1.79.66.75.24 1.44.2 1.98.12.61-.09 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.29"/>
@@ -622,7 +621,7 @@
         </button>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <!-- =================================================
        FOOTER
