@@ -1958,6 +1958,20 @@ body:not(.unlocked) #sec-intro .reveal {
   line-height: 1;
 }
 
+.footer-invite {
+  font-family: var(--serif);
+  font-size: 3.8cqw;
+  font-weight: 600;
+  color: var(--secondary-dark);
+  margin-bottom: 0.6cqw;
+}
+
+.footer-invite-sub {
+  font-size: 3cqw;
+  color: var(--text-muted);
+  margin-bottom: 2cqw;
+}
+
 .footer-couple {
   font-family: var(--script);
   font-size: 6.2cqw;
